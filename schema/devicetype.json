@@ -31,6 +31,9 @@
         "airflow": {
             "$ref": "urn:devicetype-library:generated-schema#/definitions/airflow"
         },
+        "cooling_method": {
+            "$ref": "urn:devicetype-library:reusable#/definitions/cooling-method"
+        },
         "weight": {
             "$ref": "urn:devicetype-library:reusable#/definitions/weight"
         },
@@ -91,6 +94,12 @@
                 "$ref": "urn:devicetype-library:components#/definitions/rear-port"
             }
         },
+        "port-mappings": {
+            "type": "array",
+            "items": {
+                "$ref": "urn:devicetype-library:components#/definitions/port-mappings"
+            }
+        },
         "module-bays": {
             "type": "array",
             "items": {
@@ -110,12 +119,36 @@
             }
         },
         "description": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 200
         },
         "comments": {
             "type": "string"
         }
     },
+    "allOf": [
+      {
+        "if": { "required": ["weight"] },
+        "then": { "required": ["weight_unit"] }
+      },
+      {
+        "if": { "required": ["weight_unit"] },
+        "then": { "required": ["weight"] }
+      },
+      {
+        "if": {
+            "required": ["device-bays"]
+        },
+        "then": {
+            "required": ["subdevice_role"],
+            "properties": {
+                "subdevice_role": {
+                    "const": "parent"
+                }
+            }
+        }
+      }
+    ],
     "required": ["manufacturer", "model", "slug", "u_height","is_full_depth"],
     "additionalProperties": false
 }

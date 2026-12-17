@@ -18,7 +18,8 @@
           "$ref": "urn:devicetype-library:generated-schema#/definitions/console-port/properties/type"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "_is_power_source": {
           "$ref": "urn:devicetype-library:reusable#/definitions/_is_power_source"
@@ -45,7 +46,8 @@
           "$ref": "urn:devicetype-library:generated-schema#/definitions/console-server-port/properties/type"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
@@ -77,7 +79,8 @@
           "minimum": 1
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
@@ -108,7 +111,8 @@
           "$ref": "urn:devicetype-library:generated-schema#/definitions/power-outlet/properties/feed-leg"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
@@ -138,7 +142,8 @@
           "type": "boolean"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "bridge": {
           "type": "string",
@@ -158,6 +163,30 @@
         "name",
         "type"
       ],
+      "if": {
+        "required": [
+          "rf_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type": {
+            "enum": [
+              "ieee802.11a",
+              "ieee802.11g",
+              "ieee802.11n",
+              "ieee802.11ac",
+              "ieee802.11ad",
+              "ieee802.11ax",
+              "ieee802.11ay",
+              "ieee802.11be",
+              "ieee802.15.1",
+              "ieee802.15.4",
+              "other-wireless"
+            ]
+          }
+        }
+      },
       "additionalProperties": false
     },
     "front-port": {
@@ -178,23 +207,23 @@
           "type": "string",
           "pattern": "^[a-f0-9]{6}$"
         },
-        "rear_port": {
-          "type": "string",
-          "maxLength": 64
-        },
-        "rear_port_position": {
+        "positions": {
           "type": "integer",
           "minimum": 1
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
         "name",
         "type",
-        "rear_port"
+        "positions"
       ],
+      "dependentRequired": {
+        "rear_port_position": ["rear_port"]
+      },
       "additionalProperties": false
     },
     "rear-port": {
@@ -220,7 +249,8 @@
           "minimum": 1
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         },
         "_is_power_source": {
           "$ref": "urn:devicetype-library:reusable#/definitions/_is_power_source"
@@ -228,8 +258,36 @@
       },
       "required": [
         "name",
-        "type"
+        "type",
+        "positions"
       ],
+      "additionalProperties": false
+    },
+    "port-mappings": {
+      "type": "object",
+      "properties": {
+        "front_port": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "front_port_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "rear_port": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "rear_port_position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        }
+      },
+      "required": ["front_port", "front_port_position","rear_port","rear_port_position"],
       "additionalProperties": false
     },
     "module-bay": {
@@ -248,7 +306,17 @@
           "maxLength": 30
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
+        },
+        "module_bay_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -269,7 +337,8 @@
           "maxLength": 64
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
@@ -297,7 +366,8 @@
           "maxLength": 50
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "maxLength": 200
         }
       },
       "required": [
